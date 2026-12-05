@@ -1,0 +1,6 @@
+{
+  "domain": "https://play4u.org",
+  "seal_key": "pa4u-stream-seal-v1",
+  "backup_domains": [],
+  "min_app_version": 1
+}
