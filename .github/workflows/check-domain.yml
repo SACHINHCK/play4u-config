@@ -1,0 +1,37 @@
+name: Domain Monitor
+on:
+  schedule:
+    - cron: '0 */6 * * *'   # runs every 6 hours
+  workflow_dispatch:          # also allows manual run
+
+jobs:
+  check-domain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PAT_TOKEN }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Check and update domain
+        run: python check_domain.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name "Domain Bot"
+          git config user.email "bot@play4u.app"
+          if git diff --quiet; then
+            echo "No changes"
+          else
+            git add config.json
+            git commit -m "Auto: domain updated"
+            git push
+          fi
